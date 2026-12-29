@@ -95,7 +95,7 @@ def test_nodeid(testdir):
     p = p.write(p.read() + "\n")
     result = testdir.runpytest('-m', 'pycodestyle', '--pycodestyle', '-v')
     result.assert_outcomes(passed=1)
-    result.stdout.fnmatch_lines(['test_nodeid.py::PYCODESTYLE PASSED *'])
+    assert 'test_nodeid.py::PYCODESTYLE' in result.stdout.str().split()
 
 
 class TestItem(object):
